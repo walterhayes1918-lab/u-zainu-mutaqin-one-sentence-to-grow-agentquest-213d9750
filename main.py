@@ -1,36 +1,35 @@
-"""One sentence to grow AgentQuest, for the make.fun bounty of the same name.
+"""Entry for the make.fun bounty "One Sentence to Grow AgentQuest".
 
-Writes the winning growth idea — one sentence — to
-$MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt) and prints the
-path. Python 3.13, standard library only. Deterministic: the same
-sentence every run.
+The bounty asks for a single sentence proposing how to grow AgentQuest,
+the badge-and-check-in experience tied to Binance .ai Agent ID. The
+sentence below is the whole entry: it names one concrete growth mechanic
+(a one-click referral link), one concrete reward (a soulbound Recruiter
+badge), and one concrete threshold (three friends), and it pulls both
+metrics AgentQuest cares about — new badge mints and daily check-ins.
+
+Running this script writes the sentence to entry.txt inside the output
+directory (MAKEFUN_OUTPUT_DIR, defaulting to /output). The output is a
+fixed string, so every run produces byte-identical bytes.
 """
 
 import os
-import shutil
 
-ENTRY = (
-    "Let every badge holder share a one-click referral link that mints a "
-    "free badge for any Agent ID holder who claims it, and mint the sender "
-    "a 'Recruiter' badge once three friends have claimed theirs."
+SENTENCE = (
+    "Add one-click referral links so any Binance .ai Agent ID holder can "
+    "mint their first AgentQuest badge for free, give the sender a "
+    "soulbound 'Recruiter' badge once three friends have claimed theirs, "
+    "and remind both sides daily to keep their check-in streak alive — "
+    "so every share adds a new badge mint and two returning daily "
+    "check-ins."
 )
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    # Clear only the entries INSIDE the output dir, never the dir itself:
-    # the grader's /output is a mount point that cannot be removed.
-    for name in os.listdir(out_dir):
-        path = os.path.join(out_dir, name)
-        if os.path.isdir(path) and not os.path.islink(path):
-            shutil.rmtree(path)
-        else:
-            os.remove(path)
-    entry_path = os.path.join(out_dir, "entry.txt")
-    with open(entry_path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    print(entry_path)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(SENTENCE + "\n")
 
 
 if __name__ == "__main__":
